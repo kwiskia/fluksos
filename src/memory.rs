@@ -7,6 +7,8 @@ use x86_64::{
     }
 };
 
+ const FRAME_SIZE: usize = 4096; // 4KB pages
+
 unsafe fn active_page_table(physical_memory_offset: VirtAddr)
     -> &'static mut PageTable
 {
@@ -96,7 +98,7 @@ impl BootInfoFrameAllocator {
         self.memory_map.iter()
             .filter(|region| region.region_type == MemoryRegionType::Usable)
             .map(|region| region.range.start_addr()..region.range.end_addr())
-            .flat_map(|region| region.step_by(4096))
+            .flat_map(|region| region.step_by(FRAME_SIZE))
             .map(|addr| PhysFrame::containing_address(PhysAddr::new(addr)))
     }
 }
