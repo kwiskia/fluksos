@@ -5,8 +5,8 @@ Currently a learning experience in setting up a toolchain in rust. More to come 
 Minor tweaks excluded this is currently bootstrapping work from Phillip Oppermann's blog: https://os.phil-opp.com/double-fault-exceptions/
 
 ## Setup
-- Install rustup with nightly toolchain
-- Install `qemu-system` using Linux of WSL2
+- For the kernel build, install rustup with nightly, plus `rust-src` and `llvm-tools-preview`; install the boot image command with `cargo install bootimage`
+- In WSL, install QEMU: `sudo apt update && sudo apt install qemu-system-x86`
 
 ## Commands
 
@@ -14,8 +14,8 @@ Minor tweaks excluded this is currently bootstrapping work from Phillip Opperman
 cargo build # Build code
 cargo bootimage # Create boot image
 
-# Build code, boot image, and run in qemu
-./run.sh
+# From Windows, Build code, boot image, and run in QEMU umder WSL.
+./run-wsl.ps1
 ```
 
 ## Todo ideas
